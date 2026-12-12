@@ -1,0 +1,1155 @@
+body,
+button,
+input,
+select,
+textarea,
+dialog {
+  font-family: "Chakra Petch", sans-serif;
+}
+body {
+  margin: 0;
+  background: #1c2230;
+  font-family: "Chakra Petch", sans-serif;
+  color: #4a3328;
+}
+#wrap {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+#bar {
+  max-width: 1704px;
+  margin: 0 auto 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  color: #a9b4c6;
+  font-size: 13px;
+}
+#bar select,
+#bar input {
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+#bar button {
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+h1 {
+  font-size: 18px;
+  margin: 16px 24px;
+  color: #e8edf5;
+}
+#office {
+  position: relative;
+  width: 2400px;
+  height: 1350px;
+  transform-origin: 0 0;
+  margin: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #161b29;
+  box-shadow: 0 10px 40px #0008;
+}
+#office:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99999;
+  background: radial-gradient(ellipse at center, #0000 55%, #1a0d0733);
+}
+#office > svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+#office > canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2400px;
+  height: 1350px;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.label,
+.zone {
+  position: absolute;
+  transform: translateX(-50%);
+  font:
+    700 10px "Chakra Petch",
+    sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 1px;
+}
+.label {
+  color: #e8f4ff;
+  background: #1b2233;
+  border: 2px solid #5be0ff;
+  padding: 0 6px;
+}
+.zone {
+  color: #d6ecff;
+  font-size: 12px;
+  z-index: 2;
+  text-shadow: 2px 2px 0 #000;
+}
+.agent {
+  position: absolute;
+  width: 56px;
+  height: 80px;
+}
+.flip span {
+  display: block;
+}
+.agent .flip {
+  width: 56px;
+  height: 80px;
+  transition: transform 0.15s;
+}
+.agent svg {
+  display: block;
+  margin: 3px 0 0 0;
+}
+.agent .shadow {
+  position: absolute;
+  left: 9px;
+  top: 75px;
+  width: 36px;
+  height: 6px;
+  background: #0005;
+}
+.bubble {
+  position: absolute;
+  left: 50%;
+  top: -32px;
+  transform: translateX(-50%);
+  background: #fff8ec;
+  border: 3px solid #2b2233;
+  padding: 1px 6px;
+  font:
+    700 11px "Chakra Petch",
+    sans-serif;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 #0006;
+}
+.dot {
+  position: absolute;
+  right: -4px;
+  top: 2px;
+  width: 9px;
+  height: 9px;
+  border: 3px solid #2b2233;
+}
+/* walk cycle: pixel steps, no tweening */
+.gA,
+.gB {
+  visibility: hidden;
+}
+.walk .gI {
+  visibility: hidden;
+}
+.walk .gA {
+  animation: va 0.4s steps(1) infinite;
+}
+.walk .gB {
+  animation: vb 0.4s steps(1) infinite;
+}
+.walk svg {
+  animation: bob 0.4s steps(1) infinite;
+}
+@keyframes va {
+  0% {
+    visibility: visible;
+  }
+  50% {
+    visibility: hidden;
+  }
+}
+@keyframes vb {
+  0% {
+    visibility: hidden;
+  }
+  50% {
+    visibility: visible;
+  }
+}
+@keyframes bob {
+  0% {
+    transform: none;
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+#app {
+  display: flex;
+  align-items: flex-start;
+}
+#side {
+  width: var(--menu, 210px);
+  flex: none;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 14px 12px;
+  background: #141926;
+  color: #e8edf5;
+  font-size: 13px;
+}
+#side h1 {
+  margin: 0 0 12px;
+}
+main {
+  flex: 1;
+  min-width: 0;
+  padding-top: 12px;
+}
+#bar {
+  flex-wrap: wrap;
+  padding: 0 12px;
+  margin-bottom: 8px;
+  width: 100%;
+  box-sizing: border-box;
+}
+#side select {
+  width: 100%;
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+#ccbox:not([hidden]) {
+  display: flex;
+  gap: 6px;
+}
+/* left to right: menu 210px, the room with the character screens under it, chat column 320px */
+#panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--chat, 320px);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  background: #141926;
+  color: #e8edf5;
+  font-size: 13px;
+}
+#ph {
+  display: flex;
+  gap: 12px;
+}
+#pf {
+  display: flex;
+  gap: 8px;
+}
+#pf textarea {
+  flex: 1;
+  resize: none;
+}
+/* one screen, no page scroll: the room takes what the toolbar and the character screens leave */
+body {
+  overflow: hidden;
+}
+#app,
+main {
+  height: 100vh;
+}
+main {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  margin-right: var(--chat, 320px);
+  padding-bottom: 220px;
+}
+#panel textarea {
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font: inherit;
+  resize: vertical;
+}
+#side button,
+#panel button {
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+}
+#panel button:disabled,
+#panel textarea:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#pr {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#pr div {
+  max-width: 92%;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #2b3340;
+  align-self: flex-start;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#pr div.me {
+  align-self: flex-end;
+  background: #1f5f75;
+}
+#list {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  flex: none;
+}
+#list button {
+  white-space: nowrap;
+  padding: 3px 10px;
+}
+.agent {
+  cursor: pointer;
+}
+.agent.sel .shadow {
+  background: #ffd166;
+}
+.md {
+  white-space: normal;
+}
+.md p,
+.md ul,
+.md ol,
+.md pre,
+.md table,
+.md blockquote,
+.md h1,
+.md h2,
+.md h3,
+.md h4 {
+  margin: 0 0 8px;
+}
+.md > :last-child {
+  margin-bottom: 0;
+}
+.md h1 {
+  font-size: 20px;
+}
+.md h2 {
+  font-size: 17px;
+}
+.md h3,
+.md h4 {
+  font-size: 14px;
+}
+.md img {
+  max-width: 100%;
+  border-radius: 6px;
+}
+.md pre {
+  background: #0d111c;
+  padding: 8px;
+  border-radius: 6px;
+  overflow: auto;
+  white-space: pre;
+}
+.md code {
+  font-family: Consolas, monospace;
+  background: #0d111c;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+.md table {
+  border-collapse: collapse;
+}
+.md td,
+.md th {
+  border: 1px solid #46526a;
+  padding: 3px 8px;
+}
+.md blockquote {
+  border-left: 3px solid #5be0ff;
+  padding-left: 8px;
+  opacity: 0.85;
+}
+.md a {
+  color: #5be0ff;
+}
+#doc:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 100001;
+  display: flex;
+  background: #141926;
+  color: #e8edf5;
+  font-size: 14px;
+  line-height: 1.6;
+}
+#docs {
+  width: 280px;
+  flex: none;
+  overflow: auto;
+  padding: 12px;
+  border-right: 2px solid #5be0ff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+#doc button {
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#doc button.on {
+  border-color: #5be0ff;
+}
+#docbody {
+  flex: 1;
+  overflow: auto;
+  padding: 24px 32px;
+  overflow-wrap: anywhere;
+}
+#setting,
+#agentset,
+#flow,
+#sess {
+  width: min(440px, 90vw);
+  box-sizing: border-box;
+  padding: 18px;
+  background: #1b2233;
+  color: #e8edf5;
+  border: 2px solid #5be0ff;
+  border-radius: 12px;
+  font-size: 14px;
+}
+#setting::backdrop,
+#agentset::backdrop,
+#flow::backdrop,
+#sess::backdrop {
+  background: #000a;
+}
+#setting #wsb,
+#setting #out {
+  text-align: left;
+}
+#setting #wsbox,
+#setting #outbox {
+  margin-top: 14px !important;
+}
+#setting form,
+#agentset form,
+#flow form,
+#sess form {
+  margin-top: 14px;
+  text-align: right;
+}
+#agentset label {
+  display: block;
+  margin-top: 12px;
+}
+#agentset select,
+#agentset input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 4px;
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+#agentset input {
+  height: 38px;
+  cursor: pointer;
+}
+/* RPG dialogue box: hard pixel borders, portrait, name plate */
+#panel {
+  padding: 12px 14px;
+  background: #10142a;
+  border-top: 0;
+  box-shadow:
+    inset 0 0 0 3px #10142a,
+    inset 0 0 0 6px #e8f4ff,
+    inset 0 0 0 9px #3b4a7a;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+}
+/* character screens: one card per watched agent */
+#hud {
+  position: fixed;
+  left: var(--menu, 210px);
+  right: var(--chat, 320px);
+  bottom: 0;
+  height: 220px;
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-sizing: border-box;
+  padding: 14px 16px 10px;
+  background: #10142a;
+  color: #e8edf5;
+  box-shadow:
+    inset 0 0 0 3px #10142a,
+    inset 0 0 0 6px #e8f4ff,
+    inset 0 0 0 9px #3b4a7a;
+  font-weight: 700;
+}
+#cards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 0 4px 6px 0;
+}
+#cards:empty:after {
+  content: "กดชื่อ agent ด้านล่าง หรือคลิกตัวละครในห้อง เพื่อแสดงที่นี่ (เลือกได้หลายตัว)";
+  margin: auto;
+  opacity: 0.6;
+}
+.card {
+  position: relative;
+  flex: 0 0 250px;
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  background: #1d2547;
+  border: 3px solid #3b4a7a;
+  cursor: pointer;
+}
+.card.on {
+  border-color: #ffd166;
+}
+.card .screen {
+  flex: none;
+  width: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(0deg, #27325c 0 4px, #2d3a6a 4px 8px);
+}
+.card svg {
+  width: 64px;
+  height: 96px;
+}
+.card .info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: hidden;
+}
+.card b,
+.card .state {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.card b {
+  padding-right: 20px;
+  color: #ffd166;
+}
+.card .state i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+}
+.card small {
+  font-weight: 400;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+#hud .card button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background: none;
+  border: 0;
+  color: #e8edf5;
+  cursor: pointer;
+}
+#hud #list {
+  padding-bottom: 6px;
+}
+#hud #list button,
+#panel #pg,
+#panel textarea,
+#pr div {
+  border-radius: 0;
+  border: 3px solid #e8f4ff;
+  box-shadow: 4px 4px 0 #0009;
+  font: inherit;
+}
+#hud #list button {
+  background: #27325c;
+  color: #e8edf5;
+  cursor: pointer;
+}
+#hud #list button.on {
+  background: #ffd166;
+  color: #10142a;
+}
+#pn {
+  background: #ffd166;
+  color: #10142a;
+  padding: 1px 10px;
+  box-shadow: 4px 4px 0 #0009;
+}
+#ph {
+  flex-wrap: wrap;
+  align-items: center;
+}
+#ps {
+  color: #7cfc9a;
+}
+#pr {
+  padding: 2px 6px 6px 0;
+  scrollbar-color: #8fa0c8 transparent;
+}
+#pr div {
+  background: #1d2547;
+}
+#pr div.me {
+  background: #1f5f75;
+}
+#pr div:not(.me) {
+  position: relative;
+  padding-left: 26px;
+}
+#pr div:not(.me):before {
+  content: "▸";
+  color: #ffd166;
+  position: absolute;
+  left: 10px;
+}
+#panel textarea {
+  background: #070a16;
+}
+#panel textarea:focus {
+  outline: 0;
+  border-color: #ffd166;
+}
+#panel #pg {
+  background: #c0504d;
+  min-width: 90px;
+}
+#panel #pg:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #0009;
+}
+#flow .step {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+}
+#flow .step div {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+#flow select,
+#flow textarea {
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  padding: 6px 8px;
+  font: inherit;
+}
+#flow select {
+  flex: 1;
+  min-width: 0;
+}
+#flow textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 6px 0;
+  resize: vertical;
+}
+#wfbar:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+#wfs {
+  width: 100%;
+  color: #ffd166;
+}
+#wfbar input {
+  width: 100%;
+  box-sizing: border-box;
+  background: #070a16;
+  color: #e8edf5;
+  border: 3px solid #e8f4ff;
+  padding: 4px 8px;
+  font: inherit;
+}
+#panel #wfbar button {
+  border-radius: 0;
+  border: 3px solid #e8f4ff;
+  box-shadow: 3px 3px 0 #0009;
+  font: inherit;
+  padding: 4px 10px;
+}
+#sesl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+  max-height: 55vh;
+  overflow: auto;
+}
+#side #sesl button {
+  text-align: left;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+#sesl small {
+  display: block;
+  opacity: 0.6;
+}
+/* side menu: same pixel style as the chat box */
+#side {
+  background: #10142a;
+  border-right: 3px solid #3b4a7a;
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 700;
+}
+#side h1 {
+  font-size: 17px;
+  line-height: 1.35;
+  padding: 10px;
+  text-align: center;
+  background: #ffd166;
+  color: #10142a;
+  box-shadow: 4px 4px 0 #0009;
+}
+#side h2 {
+  margin: 18px 0 0;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #8fa0c8;
+  border-bottom: 2px dashed #3b4a7a;
+  padding-bottom: 4px;
+}
+#side button.menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 10px;
+  padding: 7px 8px;
+  text-align: left;
+  font: inherit;
+  background: #27325c;
+  border: 3px solid #e8f4ff;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #0009;
+}
+#side button.menu[hidden] {
+  display: none;
+}
+#side button.menu i {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 18px;
+  background: #10142a;
+}
+#side button.menu small {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  opacity: 0.75;
+  overflow-wrap: anywhere;
+}
+#side button.menu:hover,
+#side button.menu:focus-visible {
+  background: #ffd166;
+  color: #10142a;
+  outline: 0;
+}
+#side button.menu:active {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 #0009;
+}
+/* decision popup */
+#ask {
+  width: min(520px, 92vw);
+  box-sizing: border-box;
+  padding: 18px;
+  background: #10142a;
+  color: #e8edf5;
+  border: 4px solid #ffd166;
+  box-shadow: 8px 8px 0 #0009;
+  font-weight: 500;
+}
+#ask::backdrop {
+  background: #000a;
+}
+#askt {
+  display: block;
+  font-size: 17px;
+  color: #ffd166;
+}
+#askm {
+  max-height: 40vh;
+  overflow: auto;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#aski {
+  width: 100%;
+  box-sizing: border-box;
+  margin-bottom: 10px;
+  padding: 8px;
+  background: #070a16;
+  color: #e8edf5;
+  border: 3px solid #e8f4ff;
+}
+#askb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+#ask button {
+  padding: 7px 14px;
+  background: #27325c;
+  color: #e8edf5;
+  border: 3px solid #e8f4ff;
+  box-shadow: 4px 4px 0 #0009;
+  cursor: pointer;
+  font-weight: 700;
+}
+#ask button:hover,
+#ask button:focus-visible {
+  background: #ffd166;
+  color: #10142a;
+}
+#askx {
+  float: right;
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #ask[open] {
+    animation: pop 0.2s steps(4);
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.6);
+    }
+  }
+}
+/* permission picker */
+#perm {
+  width: min(440px, 90vw);
+  box-sizing: border-box;
+  padding: 18px;
+  background: #1b2233;
+  color: #e8edf5;
+  border: 2px solid #5be0ff;
+  border-radius: 12px;
+}
+#perm::backdrop {
+  background: #000a;
+}
+#perm label {
+  display: block;
+  margin-top: 12px;
+}
+#perm small {
+  display: block;
+  margin-left: 24px;
+  color: #ffd166;
+}
+#perm form {
+  margin-top: 16px;
+  text-align: right;
+}
+#perm button {
+  padding: 6px 14px;
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+  cursor: pointer;
+}
+/* version control dialog */
+#vcs {
+  width: min(600px, 94vw);
+  box-sizing: border-box;
+  padding: 18px;
+  background: #1b2233;
+  color: #e8edf5;
+  border: 2px solid #5be0ff;
+  border-radius: 12px;
+  font-size: 14px;
+}
+#vcs::backdrop {
+  background: #000a;
+}
+#vcs .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+#vcs .row input {
+  flex: 1;
+  min-width: 180px;
+}
+#vcs input:not([type="checkbox"]),
+#vcs button {
+  padding: 6px 12px;
+  background: #2b3340;
+  color: #e8edf5;
+  border: 1px solid #46526a;
+  border-radius: 8px;
+}
+#vcs button {
+  cursor: pointer;
+}
+#vcs button:disabled {
+  opacity: 0.5;
+}
+#vcs a {
+  color: #5be0ff;
+}
+#vcs .files {
+  max-height: 32vh;
+  overflow: auto;
+  margin-top: 10px;
+  padding: 8px;
+  background: #0d111c;
+  border-radius: 6px;
+}
+#vcs .files label {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#vcs .files b {
+  display: inline-block;
+  width: 96px;
+  margin: 0 6px;
+  font-size: 12px;
+}
+#vcs .Added {
+  color: #7cfc9a;
+}
+#vcs .Unversioned {
+  color: #c4a7ff;
+}
+#vcs .Modified {
+  color: #5be0ff;
+}
+#vcs .Deleted {
+  color: #ff7b7b;
+}
+#vcs .Conflict {
+  color: #ffd166;
+}
+#vcs small,
+#vcs .hint {
+  color: #ffd166;
+}
+#vcs .hint {
+  margin-top: 8px;
+}
+#vcsm {
+  max-height: 20vh;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+#vcsm:empty {
+  display: none;
+}
+#vcs form {
+  text-align: right;
+}
+/* "done" badge over an agent's head; large because the room is usually scaled down */
+.agent[data-noti]::after {
+  content: attr(data-noti);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 36px);
+  transform: translateX(-50%);
+  z-index: 3;
+  padding: 2px 10px;
+  white-space: nowrap;
+  font: 700 22px "Chakra Petch", sans-serif;
+  color: #10142a;
+  background: #ffd166;
+  border: 4px solid #10142a;
+  box-shadow: 4px 4px 0 #0009;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agent[data-noti]::after {
+    animation: hop 0.8s steps(2) infinite;
+  }
+  @keyframes hop {
+    50% {
+      margin-bottom: 10px;
+    }
+  }
+}
+/* drag the left edge of the chat to widen it */
+#grip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+#grip:after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: calc(50% - 24px);
+  width: 6px;
+  height: 48px;
+  background: #e8f4ff;
+}
+#grip:hover:after,
+#grip:focus-visible:after,
+#grip.drag:after {
+  background: #ffd166;
+}
+#grip:focus-visible {
+  outline: 0;
+}
+/* folded side menu: icons only */
+#side h1 i {
+  font-style: normal;
+}
+#side #fold {
+  display: block;
+  margin: 0 0 8px auto;
+  padding: 2px 10px;
+}
+#side.mini {
+  padding: 10px 6px;
+}
+#side.mini #fold {
+  width: 100%;
+}
+#side.mini h1 {
+  padding: 6px 0;
+}
+#side.mini h1 span,
+#side.mini button.menu span {
+  display: none;
+}
+#side.mini h2 {
+  font-size: 0;
+  margin-top: 12px;
+  padding: 0;
+}
+#side.mini button.menu {
+  justify-content: center;
+  padding: 6px 0;
+}
+/* finished badge and output files on the character screens */
+.card.noti {
+  border-color: #ffd166;
+  box-shadow: 0 0 0 3px #ffd16688;
+}
+.card em {
+  align-self: flex-start;
+  padding: 0 6px;
+  font-style: normal;
+  font-size: 12px;
+  background: #ffd166;
+  color: #10142a;
+}
+#hud #list button.noti:after {
+  content: " 🔔";
+}
+.card .files {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+}
+#hud .card .files button {
+  position: static;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  padding: 1px 6px;
+  font: inherit;
+  font-size: 12px;
+  background: #27325c;
+  border: 2px solid #e8f4ff;
+}
+.card:has(.files) small {
+  -webkit-line-clamp: 1;
+}
+#docbody pre {
+  margin: 0;
+  white-space: pre-wrap;
+  font-family: Consolas, monospace;
+}
+#docbody > img {
+  max-width: 100%;
+}
+/* stop a running job */
+#hud .card button.stop {
+  position: static;
+  align-self: flex-start;
+  padding: 1px 8px;
+  font: inherit;
+  font-size: 12px;
+  background: #c0504d;
+  border: 2px solid #e8f4ff;
+}
+.card:has(.stop) small {
+  -webkit-line-clamp: 1;
+}

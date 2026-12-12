@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="utf-8" />
+    <title>Agent Virtual Office</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;700&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="doc" hidden>
+      <div id="docs"></div>
+      <div id="docbody" class="md"></div>
+    </div>
+    <div id="app">
+      <aside id="side">
+        <button type="button" id="fold"></button>
+        <h1><i>🛰️</i> <span>Agent Space Station</span></h1>
+        <h2>ทีมงาน</h2>
+        <button class="menu" id="asb">
+          <i>🐾</i><span>Setting Agent<small>ห้อง สัตว์ และชุด</small></span>
+        </button>
+        <button class="menu" id="wfo" hidden>
+          <i>🔗</i><span>Workflow<small>ส่งงานต่อกัน แล้วให้คุณตรวจ</small></span>
+        </button>
+        <button class="menu" id="sesb" hidden>
+          <i>🕘</i><span>Session<small>ดูและสั่งงานต่อ</small></span>
+        </button>
+        <h2>โปรเจกต์</h2>
+        <button class="menu" id="setb" hidden>
+          <i>⚙️</i><span>Workspace<small id="wsl">โฟลเดอร์งานและ output</small></span>
+        </button>
+        <button class="menu" id="vcsbtn" hidden><i>🌿</i><span>Version Control<small>Git · GitHub · Tortoise</small></span></button>
+        <button class="menu" id="docb" hidden>
+          <i>📖</i><span>อ่านไฟล์ .md<small>เอกสารใน workspace</small></span>
+        </button>
+        <dialog id="setting">
+          <b>⚙️ Setting Workspace</b>
+          <button type="button" id="permb" style="width: 100%; margin-top: 14px">🔐 สิทธิ์ของ agent</button>
+          <div id="wsbox" hidden>
+            📁 Workspace <span id="wsn"></span
+            ><button id="wsb" title="เลือกโฟลเดอร์" style="width: 100%; margin-top: 4px; overflow-wrap: anywhere"></button
+            ><select id="ws" hidden></select>
+          </div>
+          <div id="outbox" hidden style="margin-top: 14px">
+            📤 ที่เก็บไฟล์ output<button
+              id="out"
+              title="กดเพื่อเปลี่ยนโฟลเดอร์"
+              style="width: 100%; margin-top: 4px; text-align: left; overflow-wrap: anywhere"
+            ></button>
+          </div>
+          <form method="dialog"><button>ปิด</button></form>
+        </dialog>
+        <dialog id="agentset">
+          <b>🐾 Setting Agent</b> <label>Agent<select id="asa"></select></label
+          ><label>ห้อง<select id="asr"></select></label>
+          <label
+            >สัตว์<select id="ass">
+              <option value="cat">🐱 แมว</option>
+              <option value="dog">🐶 หมา</option>
+              <option value="rabbit">🐰 กระต่าย</option>
+              <option value="panda">🐼 แพนด้า</option>
+              <option value="fox">🦊 จิ้งจอก</option>
+            </select></label
+          >
+          <label
+            >ชุด<select id="asu">
+              <option value="">👕 ชุดปกติ</option>
+              <option value="1">🧑‍🚀 ชุดอวกาศ</option>
+            </select></label
+          >
+          <label>สีเสื้อ / แถบชุดอวกาศ<input id="ash" type="color" /></label>
+          <div id="asm"></div>
+          <form method="dialog"><button type="button" id="asok">บันทึก</button> <button>ปิด</button></form>
+        </dialog>
+        <dialog id="flow">
+          <b>🔗 Workflow</b> — ผลของแต่ละขั้นถูกส่งต่อให้ขั้นถัดไป
+          <div id="wfl"></div>
+          <button type="button" id="wfa" style="margin-top: 10px">➕ เพิ่มขั้นตอน</button>
+          <div id="wfm"></div>
+          <form method="dialog"><button type="button" id="wfgo">▶ เริ่ม</button> <button>ปิด</button></form>
+        </dialog>
+        <dialog id="sess">
+          <b>🕘 Session</b> — ของ workspace ที่เลือกอยู่
+          <div id="sesl"></div>
+          <form method="dialog"><button>ปิด</button></form>
+        </dialog>
+      </aside>
+      <main>
+        <div id="bar">
+          <button id="ed">✏️ จัด Layout</button><button id="fl" hidden>▦ วางแผ่นพื้น</button
+          ><button id="rt" hidden>🔄 หมุนโต๊ะ (R)</button><button id="rs" hidden>↺ รีเซ็ต</button
+          ><span id="hint" hidden>คลิกแล้วลากเฟอร์นิเจอร์เพื่อย้าย เลือกโต๊ะแล้วกด R เพื่อหมุน</span><button id="rm">🏠 เพิ่มห้อง</button
+          ><select id="sp" title="เลือกสัตว์ของ agent ใหม่">
+            <option value="">🎲 สุ่มสัตว์</option>
+            <option value="cat">🐱 แมว</option>
+            <option value="dog">🐶 หมา</option>
+            <option value="rabbit">🐰 กระต่าย</option>
+            <option value="panda">🐼 แพนด้า</option>
+            <option value="fox">🦊 จิ้งจอก</option></select
+          ><button id="ad">➕ เพิ่ม Agent + โต๊ะ</button><button id="cc" hidden>🔌 เชื่อม Claude Code</button
+          ><span id="ccbox" hidden
+            ><input id="task" size="34" placeholder="สั่งงาน agent ใหม่ (แก้ไฟล์ใน workspace ได้)" />
+            <button id="go">🚀 สร้าง Agent</button></span
+          ><button id="zm">🔍−</button><button id="zp">🔍+</button><select id="zs" title="ระดับการซูม" aria-label="ระดับการซูม"></select><button id="snd" title="เปิด/ปิดเสียงแจ้งเตือน"></button>
+        </div>
+        <div id="wrap"><div id="office"></div></div>
+      </main>
+      <dialog id="vcs" aria-labelledby="vcst">
+      <b id="vcst">🌿 Version Control — <span id="vcsw"></span></b>
+      <div id="vcsb"></div>
+      <pre id="vcsm" aria-live="polite"></pre>
+      <form method="dialog"><button>ปิด</button></form>
+    </dialog>
+    <dialog id="perm" aria-labelledby="permt">
+      <b id="permt"></b>
+      <label><input type="checkbox" checked disabled /> 👀 อ่านไฟล์ (เปิดเสมอ)</label>
+      <label><input type="checkbox" id="pme" /> ✏️ แก้ไขและสร้างไฟล์</label>
+      <label><input type="checkbox" id="pms" /> ⚡ รันคำสั่ง<small>ทำได้ทุกอย่างที่ terminal ทำได้ รวมถึงแก้หรือลบไฟล์ (แม้ปิดสิทธิ์แก้ไฟล์ไว้) และต่อเน็ต โดยไม่ถามอีก เปิดเฉพาะโปรเจกต์ที่ไว้ใจ</small></label>
+      <label><input type="checkbox" id="pmw" /> 🌐 ค้นและเปิดหน้าเว็บ</label>
+      <form method="dialog"><button type="button" id="pmok">บันทึก</button> <button>ยกเลิก</button></form>
+    </dialog>
+    <dialog id="ask" aria-labelledby="askt">
+      <b id="askt"></b>
+      <div id="askm" class="md"></div>
+      <input id="aski" />
+      <div id="askb"></div>
+      <button type="button" id="askx">ไว้ก่อน</button>
+    </dialog>
+    <div id="panel">
+        <div id="grip" role="separator" aria-orientation="vertical" aria-label="ปรับความกว้างช่องแชท" tabindex="0" title="ลากเพื่อขยายแชท (ดับเบิลคลิกเพื่อคืนขนาดเดิม)"></div>
+        <div id="ph"><b id="pn"></b><span id="ps"></span></div>
+        <div id="pr"></div>
+        <div id="wfbar" hidden>
+          <span id="wfs"></span><input id="wff" placeholder="ไม่ผ่านเพราะอะไร (ไม่บังคับ)" /><button id="wfy">
+            ✅ ผ่าน ไปต่อ</button
+          ><button id="wfr">🔁 ทำใหม่</button><button id="wfx">✖ ยกเลิก</button>
+        </div>
+        <div id="pf"><textarea id="pt" rows="2"></textarea><button id="pg">ส่ง ▶</button></div>
+      </div>
+    </div>
+    <div id="hud">
+      <div id="cards"></div>
+      <div id="list"></div>
+    </div>
+    <script src="js/sprites.js"></script>
+    <script src="js/room.js"></script>
+    <script src="js/office.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/ask.js"></script>
+    <script src="js/claude.js"></script>
+    <script src="js/vcs.js"></script>
+    <script src="js/config.js"></script>
+  </body>
+</html>

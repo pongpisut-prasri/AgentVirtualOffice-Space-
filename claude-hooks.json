@@ -1,0 +1,81 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "curl -s -m 2 -X POST \"http://127.0.0.1:4317/hook?token=b82ad9b3095c1700102ecbc8f14ef955\" -H \"Content-Type: application/json\" --data-binary @-"
+          }
+        ]
+      }
+    ]
+  }
+}
